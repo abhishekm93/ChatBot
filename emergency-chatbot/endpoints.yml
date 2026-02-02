@@ -1,0 +1,12 @@
+action_endpoint:
+  url: "http://localhost:5055/webhook"
+
+# Remove Redis, use in-memory only
+tracker_store:
+  type: memory
+  # Optional: Use SQLite for persistence
+  # type: SQL
+  # dialect: "sqlite"
+  # db: "rasa.db"
+
+# Remove event_broker section completely

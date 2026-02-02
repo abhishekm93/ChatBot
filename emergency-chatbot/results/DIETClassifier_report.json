@@ -1,0 +1,42 @@
+{
+  "severity_level": {
+    "precision": 0.8888888888888888,
+    "recall": 1.0,
+    "f1-score": 0.9411764705882353,
+    "support": 8,
+    "confused_with": {}
+  },
+  "emergency_type": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 11,
+    "confused_with": {}
+  },
+  "location": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 17,
+    "confused_with": {}
+  },
+  "micro avg": {
+    "precision": 0.972972972972973,
+    "recall": 1.0,
+    "f1-score": 0.9863013698630138,
+    "support": 36
+  },
+  "macro avg": {
+    "precision": 0.9629629629629629,
+    "recall": 1.0,
+    "f1-score": 0.9803921568627452,
+    "support": 36
+  },
+  "weighted avg": {
+    "precision": 0.9753086419753088,
+    "recall": 1.0,
+    "f1-score": 0.9869281045751634,
+    "support": 36
+  },
+  "accuracy": 0.994535519125683
+}

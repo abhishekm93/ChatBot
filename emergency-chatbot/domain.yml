@@ -1,0 +1,214 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - inform_emergency
+  - provide_location
+  - request_help
+  - medical_emergency
+  - fire_emergency
+  - flood_emergency
+  - earthquake_emergency
+  - request_shelter
+  - request_first_aid
+  - human_handover
+  - affirm
+  - deny
+  - chitchat
+  - report_severity
+  - ask_instructions
+  - emergency_status
+
+entities:
+  - location
+  - emergency_type
+  - severity_level
+  - number_of_people
+  - case_id
+
+slots:
+  user_location:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: location
+  
+  emergency_type:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: emergency_type
+  
+  risk_level:
+    type: text
+    influence_conversation: true
+    initial_value: "low"
+    mappings:
+      - type: custom
+  
+  requires_immediate_help:
+    type: bool
+    influence_conversation: true
+    initial_value: false
+    mappings:
+      - type: custom
+  
+  number_of_affected:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: number_of_people
+  
+  case_id:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+  
+  emergency_severity:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: severity_level
+  
+  conversation_step:
+    type: categorical
+    influence_conversation: true
+    values:
+      - greeting
+      - emergency_type
+      - location
+      - severity
+      - instructions
+      - shelter_info
+      - handover
+    initial_value: greeting
+    mappings:
+      - type: custom
+
+responses:
+  utter_greet:
+    - text: "🚨 Emergency Assistance Bot: Hello! I'm here to help during emergencies. What type of emergency are you experiencing? (earthquake, flood, fire, medical, or other)"
+    - text: "🆘 Emergency Response: Hello! Please describe your emergency situation so I can provide the best assistance."
+
+  utter_ask_location:
+    - text: "📍 Please share your location. You can enter your address, city, or use GPS if available."
+    - text: "📍 To provide accurate emergency information, I need to know your location. Where are you currently?"
+
+  utter_acknowledge_emergency:
+    - text: "⚠️ I understand you're reporting a {emergency_type} emergency. Assessing the situation..."
+    - text: "🚨 {emergency_type} emergency reported. Gathering critical information..."
+
+  utter_ask_severity:
+    - text: "🔴 What is the severity level? (1- Mild, 2- Moderate, 3- Severe, 4- Critical)"
+    - text: "📊 How severe is the situation? Please rate from 1 (mild) to 4 (critical) or describe the situation."
+
+  utter_ask_number_of_people:
+    - text: "👥 How many people are affected or with you right now?"
+    - text: "👨‍👩‍👧‍👦 How many people need assistance?"
+
+  utter_provide_immediate_instructions:
+    - text: |
+        🚨 **IMMEDIATE ACTIONS REQUIRED:**
+        
+        {emergency_type_instructions}
+        
+        **Stay calm and follow these steps carefully.**
+
+  utter_earthquake_instructions:
+    - text: |
+        🏢 **EARTHQUAKE SAFETY:**
+        1. **DROP** onto your hands and knees
+        2. **COVER** your head and neck under sturdy furniture
+        3. **HOLD ON** until shaking stops
+        4. Stay away from windows
+        5. Do not use elevators
+        6. Check for gas leaks after shaking stops
+
+  utter_fire_instructions:
+    - text: |
+        🔥 **FIRE SAFETY:**
+        1. Get out immediately - do not stop for belongings
+        2. Use stairs, NOT elevators
+        3. Check doors for heat before opening
+        4. Stay low if smoke is present
+        5. Call 911 from a safe location
+        6. Stop, Drop, and Roll if clothes catch fire
+
+  utter_flood_instructions:
+    - text: |
+        🌊 **FLOOD SAFETY:**
+        1. Move to higher ground immediately
+        2. Avoid walking or driving through flood waters
+        3. Turn off electricity at main breaker if safe
+        4. Evacuate if advised by authorities
+        5. Do not touch electrical equipment in wet areas
+        6. Stay away from moving water
+
+  utter_medical_instructions:
+    - text: |
+        🏥 **MEDICAL EMERGENCY:**
+        1. Call 911 immediately
+        2. Check if person is responsive
+        3. Do not move injured person unless in immediate danger
+        4. Control bleeding with direct pressure
+        5. Begin CPR if trained and person is not breathing
+        6. Keep person warm and comfortable
+
+  utter_shelter_information:
+    - text: "🏠 Based on your location in {user_location}, here are nearby emergency shelters. Stay safe!"
+
+  utter_first_aid_instructions:
+    - text: |
+        🩹 **BASIC FIRST AID:**
+        
+        **CPR (Adults):**
+        • 30 chest compressions (2 inches deep)
+        • 2 rescue breaths
+        • Continue until help arrives
+        
+        **Bleeding Control:**
+        • Apply direct pressure with clean cloth
+        • Elevate wound if possible
+        • Add more dressing if needed
+        
+        **Burns:**
+        • Cool with running water for 10-20 minutes
+        • Do not use ice
+        • Cover with sterile dressing
+
+  utter_human_handover_initiated:
+    - text: "👤 **Connecting to emergency operator...** Please stay on the line. Your case number is {case_id}. All information has been shared with emergency services."
+
+  utter_fallback:
+    - text: "🤖 I'm having trouble understanding. For emergency help, please clearly describe: 1) Type of emergency, 2) Your location, 3) Number of people affected."
+
+  utter_goodbye:
+    - text: "✅ Stay safe! Remember to follow emergency instructions and check official updates regularly."
+    - text: "🔚 Ending conversation. If the situation worsens, please contact emergency services immediately or restart this chat."
+
+  utter_confirm_location:
+    - text: "📍 Location confirmed: {user_location}. I'll use this for accurate emergency information."
+
+  utter_ask_for_details:
+    - text: "📝 Can you provide more details about the situation? This helps me give you better assistance."
+    - text: "🔍 Please describe what's happening in more detail so I can help you effectively."
+
+actions:
+  - action_validate_emergency
+  - action_assess_risk
+  - action_find_shelters
+  - action_provide_custom_instructions
+  - action_escalate_to_human
+  - action_check_location_safety
+  - action_log_emergency
+  - action_set_conversation_step
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

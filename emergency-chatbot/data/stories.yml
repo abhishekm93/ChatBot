@@ -1,0 +1,111 @@
+version: "3.1"
+
+stories:
+- story: earthquake emergency complete flow
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - slot_was_set:
+    - conversation_step: greeting
+  - intent: inform_emergency
+    entities:
+    - emergency_type: earthquake
+  - slot_was_set:
+    - emergency_type: earthquake
+    - conversation_step: emergency_type
+  - action: utter_acknowledge_emergency
+  - action: utter_ask_location
+  - slot_was_set:
+    - conversation_step: location
+  - intent: provide_location
+    entities:
+    - location: New York
+  - slot_was_set:
+    - user_location: New York
+  - action: utter_confirm_location
+  - action: utter_ask_severity
+  - slot_was_set:
+    - conversation_step: severity
+  - intent: report_severity
+    entities:
+    - severity_level: 3
+  - slot_was_set:
+    - emergency_severity: 3
+  - action: action_assess_risk
+  - action: utter_earthquake_instructions
+  - action: utter_ask_number_of_people
+  - intent: affirm
+  - action: action_find_shelters
+  - action: utter_shelter_information
+  - slot_was_set:
+    - conversation_step: shelter_info
+
+# REMOVE or MODIFY this story - It conflicts with the rule
+# - story: medical emergency with human handover
+#   steps:
+#   - intent: inform_emergency
+#     entities:
+#     - emergency_type: medical
+#   - slot_was_set:
+#     - emergency_type: medical
+#     - conversation_step: emergency_type
+#   - action: utter_acknowledge_emergency
+#   - action: utter_medical_instructions
+#   - action: utter_ask_location
+#   - slot_was_set:
+#     - conversation_step: location
+#   - intent: provide_location
+#   - slot_was_set:
+#     - user_location: "from entity"
+#   - action: utter_ask_severity
+#   - slot_was_set:
+#     - conversation_step: severity
+#   - intent: report_severity
+#     entities:
+#     - severity_level: critical
+#   - slot_was_set:
+#     - emergency_severity: critical
+#   - action: action_assess_risk
+#   - action: action_escalate_to_human
+#   - slot_was_set:
+#     - conversation_step: handover
+#   - action: utter_human_handover_initiated
+
+- story: request shelter information
+  steps:
+  - intent: request_shelter
+  - action: utter_ask_location
+  - slot_was_set:
+    - conversation_step: location
+  - intent: provide_location
+  - slot_was_set:
+    - user_location: "from entity"
+  - action: action_find_shelters
+  - action: utter_shelter_information
+  - slot_was_set:
+    - conversation_step: shelter_info
+
+- story: request first aid instructions
+  steps:
+  - intent: request_first_aid
+  - action: utter_first_aid_instructions
+
+- story: goodbye flow
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+# Add non-medical emergency story instead
+- story: general emergency flow
+  steps:
+  - intent: inform_emergency
+    entities:
+    - emergency_type: fire
+  - slot_was_set:
+    - emergency_type: fire
+  - action: utter_acknowledge_emergency
+  - action: utter_ask_location
+  - intent: provide_location
+  - slot_was_set:
+    - user_location: "from entity"
+  - action: utter_fire_instructions

@@ -1,0 +1,36 @@
+[
+  {
+    "tag_name": "entity",
+    "ids_to_tags": {
+      "1": "B-emergency_type",
+      "2": "I-emergency_type",
+      "3": "L-emergency_type",
+      "4": "U-emergency_type",
+      "5": "B-location",
+      "6": "I-location",
+      "7": "L-location",
+      "8": "U-location",
+      "9": "B-severity_level",
+      "10": "I-severity_level",
+      "11": "L-severity_level",
+      "12": "U-severity_level",
+      "0": "O"
+    },
+    "tags_to_ids": {
+      "B-emergency_type": 1,
+      "I-emergency_type": 2,
+      "L-emergency_type": 3,
+      "U-emergency_type": 4,
+      "B-location": 5,
+      "I-location": 6,
+      "L-location": 7,
+      "U-location": 8,
+      "B-severity_level": 9,
+      "I-severity_level": 10,
+      "L-severity_level": 11,
+      "U-severity_level": 12,
+      "O": 0
+    },
+    "num_tags": 13
+  }
+]

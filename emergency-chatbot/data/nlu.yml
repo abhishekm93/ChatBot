@@ -1,0 +1,92 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - Hello
+    - Hi
+    - Help
+    - Emergency
+    - I need help
+    - SOS
+    - Assist me
+    - Start emergency
+    - Help needed
+
+- intent: inform_emergency
+  examples: |
+    - There's an [earthquake](emergency_type)
+    - [Fire](emergency_type) in my building
+    - [Flood](emergency_type) warning
+    - [Medical](emergency_type) emergency
+    - [Earthquake](emergency_type) just hit
+    - I smell [smoke](emergency_type)
+    - [Water](emergency_type) is rising
+    - Someone is having a [heart attack](emergency_type)
+    - [Wildfire](emergency_type) approaching
+    - [Tornado](emergency_type) warning
+
+- intent: provide_location
+  examples: |
+    - I'm in [New York](location)
+    - Location is [Los Angeles](location)
+    - [Chicago](location)
+    - Address [123 Main St](location)
+    - [Tokyo](location) Japan
+    - My address is [456 Park Ave](location)
+    - I'm at [Grand Central Station](location)
+    - [San Francisco](location) California
+
+- intent: report_severity
+  examples: |
+    - Severity is [4](severity_level)
+    - It's [critical](severity_level)
+    - Level [3](severity_level)
+    - [Severe](severity_level) situation
+    - [Mild](severity_level) emergency
+    - [Moderate](severity_level)
+    - Rating [2](severity_level)
+    - Very [serious](severity_level)
+
+- intent: request_shelter
+  examples: |
+    - Where are shelters?
+    - Find me a safe place
+    - Nearest evacuation center
+    - Shelter locations
+    - Safe zone near me
+    - Emergency shelter
+    - Where can I evacuate to?
+    - Is there a shelter nearby?
+
+- intent: human_handover
+  examples: |
+    - Talk to human
+    - Connect to operator
+    - Real person
+    - Human help
+    - Emergency operator
+    - Call 911
+    - I want to speak to a person
+    - Human assistance please
+
+- intent: request_first_aid
+  examples: |
+    - First aid instructions
+    - How to do CPR
+    - Stop bleeding
+    - Treat burns
+    - First aid help
+    - Medical instructions
+    - How to help injured person
+
+- intent: goodbye
+  examples: |
+    - Thanks bye
+    - Goodbye
+    - Exit
+    - End conversation
+    - That's all
+    - I'm safe now
+    - Bye
+    - Signing off
