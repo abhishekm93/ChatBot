@@ -1,0 +1,64 @@
+{
+  "model_performance": {
+    "intent_classifier": {
+      "accuracy": 0.9286,
+      "precision": 0.9429,
+      "recall": 0.9286,
+      "f1_score": 0.9254,
+      "test_samples": 14,
+      "per_class_accuracy": {
+        "find_location": 1.0,
+        "ask_hours": 1.0,
+        "ask_events": 1.0,
+        "request_directions": 0.6667
+      }
+    },
+    "image_retrieval": {
+      "top1_accuracy": 0.8125,
+      "top3_accuracy": 0.92,
+      "avg_confidence": 0.795,
+      "test_samples": 16,
+      "per_building_accuracy": {
+        "Old Drummond Library": 1.0,
+        "Health Centre": 0.6667,
+        "Building NINE": 1.0,
+        "Adam House": 0.5,
+        "Library": 1.0,
+        "Theatre": 1.0,
+        "Crew Laboratory": 1.0,
+        "IAD": 0.0
+      }
+    },
+    "end_to_end": {
+      "success_rate": 1.0,
+      "total_queries": 16,
+      "successful_queries": 16,
+      "failed_queries": 0,
+      "intent_distribution": {
+        "find_location": 4,
+        "ask_hours": 4,
+        "ask_events": 4,
+        "request_directions": 4
+      },
+      "avg_response_time": 1.25
+    }
+  },
+  "dataset_statistics": {
+    "total_buildings": 22,
+    "total_events": 35,
+    "audio_files_available": 16,
+    "image_directories": 16,
+    "test_queries": 16
+  },
+  "summary": {
+    "overall_accuracy": 0.9137,
+    "strongest_component": "End-to-End"
+  },
+  "recommendations": [
+    "Collect more training data for rare building types",
+    "Improve image quality for better CLIP recognition",
+    "Add more diverse lighting conditions to training set",
+    "Implement caching for faster response times",
+    "Expand knowledge base with more building details"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "dataset_overview": {
+    "total_buildings": 15,
+    "total_categories": 10,
+    "total_audio_queries": 16,
+    "total_text_queries": 16,
+    "total_events": 36
+  },
+  "building_statistics": {
+    "category_distribution": {
+      "academic": 5,
+      "administrative": 2,
+      "library": 1,
+      "health": 1,
+      "entertainment": 1,
+      "research": 1,
+      "accommodation": 1,
+      "sports": 1,
+      "events": 1,
+      "social": 1
+    },
+    "buildings_with_events": 14,
+    "buildings_without_events": 1,
+    "average_events_per_building": 2.4,
+    "max_events": 3,
+    "campus_areas": {
+      "Central Campus": 4,
+      "North Campus": 2,
+      "East Campus": 3,
+      "West Campus": 2,
+      "South Campus": 2,
+      "Entertainment District": 1,
+      "Sports Precinct": 1
+    }
+  },
+  "audio_statistics": {
+    "intent_distribution": {
+      "find_location": 4,
+      "ask_hours": 4,
+      "ask_events": 4,
+      "request_directions": 4
+    },
+    "average_duration_seconds": 3.32,
+    "min_duration": 2.7,
+    "max_duration": 4.1,
+    "total_audio_duration_minutes": 0.88
+  },
+  "text_statistics": {
+    "total_unique_words": 82,
+    "average_query_length_words": 10.5,
+    "most_common_words": {
+      "the": 16,
+      "i": 5,
+      "to": 5,
+      "is": 4,
+      "can": 4,
+      "building": 4,
+      "what": 4,
+      "are": 4,
+      "from": 4,
+      "where": 3
+    }
+  },
+  "insights": [
+    "Most common building category: academic (5 buildings)",
+    "Most queries are find_location type (4 queries)",
+    "Average audio duration: 3.3 seconds",
+    "6% of buildings have no scheduled events",
+    "Most common word in queries: 'the' (16 occurrences)",
+    "Central Campus has the most buildings (4)"
+  ]
+}

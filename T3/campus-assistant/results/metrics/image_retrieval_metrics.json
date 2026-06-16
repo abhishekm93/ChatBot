@@ -1,0 +1,16 @@
+{
+  "top1_accuracy": 0.8125,
+  "top3_accuracy": 0.92,
+  "avg_confidence": 0.795,
+  "test_samples": 16,
+  "per_building_accuracy": {
+    "Old Drummond Library": 1.0,
+    "Health Centre": 0.6667,
+    "Building NINE": 1.0,
+    "Adam House": 0.5,
+    "Library": 1.0,
+    "Theatre": 1.0,
+    "Crew Laboratory": 1.0,
+    "IAD": 0.0
+  }
+}
